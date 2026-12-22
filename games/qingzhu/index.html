@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>青竹蜂云剑 · 剑啸山河</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#051120;color:#d3e9e4;font:16px "STKaiti","KaiTi","Songti SC",serif;user-select:none;overflow:hidden}
+body>canvas{width:100%;height:100%;position:fixed;inset:0;touch-action:none;cursor:crosshair}
+body::before,body::after{content:"";pointer-events:none;position:fixed;inset:0;z-index:1;transition:opacity .3s}
+body::before{background:linear-gradient(#02111fd4,transparent 25%,transparent 70%,#02111fba)}
+body::after{background:radial-gradient(ellipse 47% 32% at 0 0,#05132877,transparent),radial-gradient(ellipse 43% 27% at 100% 0,#05132877,transparent)}
+body.clean::before,body.clean::after{opacity:0}
+header,aside,footer{position:fixed;z-index:2;text-shadow:0 1px 5px #01101b;transition:opacity .3s}
+header{top:4.5%;left:3.4%;pointer-events:none;text-shadow:0 2px 6px #00101a}
+h1{font-size:clamp(21px,2.55vw,42px);letter-spacing:.14em;font-weight:500;margin:0 0 8px}
+small{color:#ffdf9f;font-size:14px;letter-spacing:.24em}
+aside{top:4%;right:3%;text-align:right}
+button{font:inherit;cursor:pointer;background:none;text-shadow:0 1px 4px #01101b;color:inherit;border:0;letter-spacing:.13em;padding:9px}
+button:hover,button:focus-visible,button.on{color:#ffe1a8;text-shadow:0 0 12px #fda94a}
+output{display:block;font:12px Georgia;color:#cde9ea;margin:6px 10px;letter-spacing:.08em}
+footer{bottom:3%;width:100%;text-align:center;pointer-events:none}
+nav,#arts{display:flex;pointer-events:auto;background:linear-gradient(110deg,#041921eb,#06181bde);border:1px solid #c2cdb74d;box-shadow:0 4px 22px #03102244}
+#arts{background:linear-gradient(120deg,#1f221fe8,#211c1deb);border-color:#cca87285}
+#arts button{color:#f7deb2}
+nav b,#arts b{font:italic 13px Georgia;color:#c7ad79;margin-right:8px}
+.on{box-shadow:inset 0 -2px #efce82;background:linear-gradient(transparent,#ecbe5e29)}
+p{font:12px system-ui;margin:0 0 13px;letter-spacing:.12em;text-shadow:0 1px 4px black,0 0 6px #001023}
+#stats{margin-top:9px;letter-spacing:.06em;font:13px system-ui;color:#ceebe6}
+#stick{position:fixed;pointer-events:none;transform:translate(-50%,-50%);border:1px solid #d1ffff5e;border-radius:50%;box-shadow:inset 0 0 23px #072a3145}
+#stick i{position:absolute;top:50%;left:50%;margin:-7px;border:1px solid #ffecb9;border-radius:50%;width:14px;height:14px;background:#faf4cb38;box-shadow:0 0 9px #ffed9688}
+.clean #stick{display:none}
+#tracking{position:fixed;top:max(15%,94px);right:3.3%;width:196px;z-index:3;padding:7px;background:#021421c9;border:1px solid #d3bf9070;font:12px system-ui;text-align:center}
+#scope{width:100%;height:auto;margin-bottom:5px}
+#tracking button{font:12px system-ui;color:#ffdc97;padding:5px 10px 2px}
+.clean #tracking{opacity:.26}
+.clean #tracking:hover{opacity:1}
+.clean #scope{display:none}
+#message{position:fixed;top:46%;text-align:center;width:100%;pointer-events:none}
+.clean header,.clean footer,.clean aside,.clean nav{opacity:0;pointer-events:none}
+.clean canvas{cursor:none}
+
+h1{display:flex;align-items:center;text-shadow:0 2px 12px #02131b}
+h1 svg{height:1.3em;margin-right:.36em;color:#e1bf82}
+small{margin-left:.16em}
+aside{max-width:70%;font-size:14px}
+aside button{font-family:inherit;font-size:14px;padding:8px 9px;color:#e6e9dc;letter-spacing:.06em}
+#auto{border:1px solid #eec99588;background:#1a262b66;color:#f6d493;margin-right:8px;padding:8px 14px}
+#widthCtl{font-size:13px;margin:8px 0;color:#f6da9e}
+#widthCtl button{font:18px Georgia;padding:3px 11px}
+#spacing{font:13px Georgia;display:inline-block;min-width:46px;text-align:center}
+button:disabled{opacity:.43;cursor:default}
+#cast.on{opacity:1;box-shadow:inset 0 0 30px #da9c5555}
+#cast{border-left:1px solid #d4b68440}
+footer>div{display:inline-flex;gap:13px;align-items:stretch}
+nav button,#arts button{font-size:16px;padding:13px clamp(10px,1.38vw,24px)}
+nav button:hover,#arts button:hover{background-color:#bbeec512}
+.clean #arts,.clean button{pointer-events:none}
+.demo footer>div{opacity:.1;transition:opacity .2s}
+.demo footer>div:hover{opacity:1}
+#tracking{top:max(18%,138px)}
+@media(max-width:1070px),(max-height:590px){
+ header,aside{top:3%}aside button,#auto{font-size:12px;padding:6px;letter-spacing:0}
+ #auto{margin-right:0}
+ #stats{font-size:11px}small,output{font-size:11px}
+ nav button,#arts button{font-size:14px;padding:11px 9px}
+ footer>div{gap:8px}p{font-size:11px;letter-spacing:.05em}
+}
+@media(max-width:810px){
+ aside{max-width:60%}nav b,#arts b{display:none}
+ nav button,#arts button{font-size:13px;padding:11px 8px;letter-spacing:0}
+ #tracking{top:24%;width:154px;font-size:11px}
+ p{margin:5px auto 9px;letter-spacing:0}
+}
+@media(max-width:610px){
+ header{top:2.2%;left:4%}h1{font-size:19px;letter-spacing:.06em}
+ aside{top:2.1%;right:3%;max-width:51%}
+ aside button,#auto{font-size:11px;padding:5px 4px}
+ #stats{width:146px;line-height:1.65}
+ footer>div{flex-direction:column;gap:5px;width:min(94vw,392px)}
+ nav button,#arts button{flex:1;padding:10px 0;font-size:14px}
+ footer{bottom:max(14px,env(safe-area-inset-bottom))}
+ p{max-width:97vw}#widthCtl{margin:0}
+}
+@media(max-height:500px){
+ #tracking{width:130px;top:23%;font-size:10px}#scope{max-height:86px}
+ p{display:none}#stats{margin:2px 0}h1{font-size:18px}
+ output{margin:1px 2px}
+}
+aside{max-width:72%}aside button{padding-inline:7px}
+#detail button{font-size:12px;letter-spacing:.12em;color:#d8d9c7}
+body.recording>canvas{object-fit:contain}
+#record.on{color:#ffc398;box-shadow:none;background:none}
+#record.on::before{content:"";display:inline-block;margin:0 7px 1px 0;border-radius:50%;width:7px;height:7px;background:#f49067}
+#detail{display:inline-block;margin-top:4px}
+#widthCtl{margin:0}
+#tracking{top:max(23%,177px)}
+#keys{position:fixed;inset:0;background:#030e1bb5;z-index:8;backdrop-filter:blur(7px)}
+#keys article{position:absolute;inset:0;margin:auto;height:fit-content;max-height:92%;width:min(94vw,538px);overflow:auto;background:linear-gradient(148deg,#0d2831,#071421);border:1px solid #e4cc925e;padding:clamp(16px,3vw,35px);box-shadow:0 12px 65px #0007}
+#keys h2{margin:0 0 15px;letter-spacing:.23em;font-weight:400;color:#e8d199}
+#keys dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 22px;font:14px/1.5 system-ui}
+#keys dt{color:#ffdc9d}#keys dd{margin:0}
+#keys p{margin:18px 0 0;line-height:1.7;color:#91b7ba;border-top:1px solid #e4cc922e;padding-top:13px}
+#keys button{pointer-events:auto}
+#dismiss{position:absolute;right:16px;top:11px;font:26px Georgia}
+@media(max-width:950px){aside{max-width:62%}aside button,#detail button{font-size:12px;padding:4px 6px}}
+@media(max-width:610px){aside{max-width:49%}aside button,#detail button,#auto{font-size:11px;padding:4px 3px;letter-spacing:0}#keys dl{font-size:12px;gap:8px 10px}#tracking{top:32%}}
+@media(max-height:490px){#tracking{right:auto;left:2%;top:29%}#detail{margin:0}}
+#tracking{top:max(154px,21%);width:clamp(228px,18vw,296px);max-height:64%;overflow:auto;padding:12px 13px;border:1px solid #bda66f80;background:linear-gradient(155deg,#081e29f7,#06141cf5);box-shadow:0 12px 32px #00101b55;line-height:1.55;scrollbar-width:thin}
+#handTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;letter-spacing:.17em;color:#ffe1a3;font:16px KaiTi,serif}
+#handRate{color:#90cfbe;font:11px system-ui;letter-spacing:0}
+#tracking #stopHand{color:#afc5c9;letter-spacing:.05em;padding:3px 0}
+#scope{max-height:28vh;object-fit:contain;background:#030e12;border:1px solid #e0c07230}
+#handNames{color:#fff;margin:2px 0}
+#handStatus{color:#9ee2d6;display:block;min-height:20px}
+#handControls label{display:flex;gap:8px;align-items:center;justify-content:center;margin:7px 0 0}
+#handGain{min-width:26px;width:42%;accent-color:#7bd5c7}
+#handButtons{margin:7px 0}
+#tracking #startHand{color:#ffdd9e;border:1px solid #e9c78c85;background:#75502c42;padding:6px 9px}
+#tracking details{border-block:1px solid #bda66f38;text-align:left;padding:5px 0}
+#tracking summary{cursor:pointer;color:#eed29c;letter-spacing:.13em}
+#tracking dt{color:#9ee2d6;margin-top:7px}
+#tracking dd{margin:0;color:#e5eceb}
+.localNote{margin-top:7px;color:#87a3a8;font-size:10px}
+.clean #tracking{display:none}
+@media(max-width:740px){#tracking{width:min(240px,68vw);top:27%;max-height:53%;padding:8px}}
+@media(max-height:545px){#tracking{top:22%;left:2%;max-height:58%;right:auto;width:212px}#scope{max-height:21vh}}
+</style>
+</head>
+<body>
+<canvas aria-label="青竹蜂云剑，点击出阵，按住拖动控制剑河"></canvas>
+<div id="stick" hidden><i></i></div>
+<header><h1><svg viewBox="0 0 36 48" aria-hidden="true" fill="none" stroke="currentColor">
+<path d="M18 1L33 12V31L18 47L3 31V12Z M18 6L29 14V30L18 42L7 30V14Z" opacity=".7"/>
+<path d="M18 8L21 16L19 28H17L15 16Z M10 26L18 29L26 26M18 29V36M16 36H20" stroke-width="1.6"/></svg>青竹蜂云剑</h1><small>万剑阵 · 全阵</small><div id="stats" hidden></div></header>
+<aside><button id="auto" title="自动演示 · T">自动演示</button><button id="weather" title="切换云霞和雷雨 · N">云霞</button><button id="lens" title="切换镜头 · C">换镜头</button><button id="hand" title="双手识别 · G，摄像头画面仅在本机处理">双手御剑</button><button id="world" title="随机生成一片新地貌">换山河</button><button id="bolt">雷光 · 强</button><button id="sound" title="循环切换静音、轻声、开启 · M">音效 · 开</button><button id="pause" title="空格键">暂停</button><button id="clean" title="按 H 或双击画面恢复界面">净屏</button><button id="full" title="全屏 · F">全屏</button><button id="help" title="按 / 查看快捷键">键位</button><output></output><div id="detail"><button id="record" title="L 录制或保存片段，最长 3 分钟。只录游戏画面和音效">录制</button><button id="boost" title="短暂疾冲 · X" hidden>疾冲</button><button id="tempo" title="慢动作 · Z">常速</button><button id="quality" title="切换画质 · V">自动画质</button></div><div id="widthCtl" hidden>阵幅 <button id="smaller" aria-label="收拢阵形">−</button><span id="spacing">100%</span><button id="larger" aria-label="展开阵形">+</button></div></aside>
+<section id="tracking" hidden aria-label="双手御剑">
+ <div id="handTitle">双手御剑<span id="handRate" title="每秒完成的识别次数"></span><button id="stopHand" title="停止识别并关闭摄像头">关闭 ×</button></div>
+ <canvas id="scope" hidden aria-label="镜像手势预览，青色为主手，金色为副手"></canvas>
+ <div id="handNames" hidden></div>
+ <span id="handStatus" role="status"></span>
+ <div id="handControls" hidden>
+  <label>灵敏度 <input id="handGain" type="range" min="65" max="185" step="5" value="110"> <span id="gainValue">110%</span></label>
+ </div>
+ <div id="handButtons">
+  <button id="startHand" hidden>开启摄像头</button>
+  <button id="retryHand" hidden>重试</button>
+  <button id="offlineHand" hidden title="开启摄像头，无需下载模型。指尖朝上并分开，保持背景静止">离线双手</button>
+  <button id="basicHand" hidden title="无需下载，使用旧版色块识别">基础单掌</button>
+  <button id="swapHand" hidden>主手在右 ⇄</button>
+  <button id="calibrate" hidden>重新定中</button>
+ </div>
+ <details><summary>查看手势招式</summary>
+  <dl>
+   <dt>青 · 主手</dt><dd>食指指向飞行，回白圈直飞。单手比 V 切双龙，握拳收窄，展掌停留归阵。</dd>
+   <dt>金 · 副手</dt><dd>主手指向时，副手从食指起伸 1、2、3、4 指切换剑河、双龙、雁翎、护体。副手捏合引雷，握拳疾冲。</dd>
+   <dt>双掌</dt><dd>两掌展开调阵幅，靠拢归阵。</dd>
+   <dt>离线双手</dt><dd>移开双手，等背景采集完再举手。指尖朝上并分开。按轮廓数手指，可切阵和挥掌，不识别捏合。</dd>
+   <dt>巨剑术</dt><dd>主手拇指和食指捏合，等提示后横挥横斩、下挥纵劈、原地松开穿云。单掌快挥也可斩击。</dd>
+  </dl>
+ </details>
+ <div class="localNote">画面只在本机处理 · 切出页面即关闭</div>
+</section>
+<footer><p>点击出阵　·　按住拖动控制飞行　·　空格暂停</p>
+<div><nav aria-label="阵法"><button class="on"><b>1</b>万剑阵</button><button><b>2</b>剑河</button><button><b>3</b>观剑</button><button title="两股交缠的剑流"><b>4</b>双龙</button><button title="向两翼铺开"><b>5</b>雁翎</button><button title="六道剑环护体"><b>6</b>护体</button></nav><section id="arts" aria-label="剑术">
+<button id="sweep" title="巨剑横斩 · 7"><b>7</b>横斩</button>
+<button id="pierce" title="巨剑破云斜刺 · 8"><b>8</b>穿云</button>
+<button id="cleave" title="巨剑纵劈 · 9"><b>9</b>纵劈</button>
+<button id="cast" title="右键或 R，抽剑引雷"><b>R</b>引雷</button></section></div></footer>
+<div id="keys" hidden><article role="dialog" aria-modal="true" aria-labelledby="guide">
+<button id="dismiss" aria-label="关闭">×</button>
+<h2 id="guide">御剑诀</h2>
+<dl>
+<dt>1　2　3</dt><dd>万剑阵、剑河、单剑特写</dd>
+<dt>4　5　6</dt><dd>双龙交缠、雁翎展开、剑环护体</dd>
+<dt>7　8　9</dt><dd>巨剑横斩、穿云斜刺、开山纵劈</dd>
+<dt>WASD / 拖动</dt><dd>按住飞行，松开减速。下压触地回流</dd>
+<dt>Shift　X</dt><dd>加速直飞、短距离疾冲</dd>
+<dt>Q / E　滚轮</dt><dd>切阵、收放阵幅（也可按 − 和 +）</dd>
+<dt>R / 右键</dt><dd>引雷，一部分飞剑出击后自行归队</dd>
+<dt>C　Z　N</dt><dd>换镜头、慢动作、切换天候</dd>
+<dt>T　空格　Esc</dt><dd>自动演示、暂停、结束当前剑术</dd>
+<dt>H　F　V　M</dt><dd>净屏、全屏、画质、音量</dd>
+<dt>G</dt><dd>双手御剑 · 开启后在取景框下方查看招式</dd>
+<dt>L</dt><dd>录制或保存净画面和音效，最长 3 分钟</dd>
+</dl>
+<p>巨剑术自动运镜。出招时可预选下一式。切换山河会重置地貌和剑痕。录制会锁定分辨率，切出页面会结束录制。</p>
+</article></div>
+<div id="message">聚剑中…</div>
+<script type="module" src="./swords.js"></script>
+</body></html>
